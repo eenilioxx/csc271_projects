@@ -34,6 +34,9 @@ function showConditions() {
         var savedConditions = localStorage.getItem('userSubmission2');
         if (savedConditions) {
             conditionspicked.textContent = savedConditions;
+            if (chosenWeather[savedConditions]) {
+                chosenWeather[savedConditions].addPrice();
+            }
         }
     }
 }
@@ -54,6 +57,9 @@ function showAccom() {
         var savedaccom = localStorage.getItem('userSubmission3');
         if (savedaccom) {
             accompicked.textContent = savedaccom;
+            if (chosenAccom[savedaccom]) {
+                chosenAccom[savedaccom].addPrice();
+            }
         }
     }
 }
@@ -78,7 +84,6 @@ function setupHoverButtons() {
             return;
         }
 
-        // Trashcan: delete data and clear localStorage
         if (clicked.classList.contains("trashicon")) {
             localStorage.removeItem('userSubmission1');
             localStorage.removeItem('userSubmission2');
@@ -95,7 +100,6 @@ function setupHoverButtons() {
             }
         }
 
-        // Plus: create another vacation section (row)
         if (clicked.classList.contains("plusicon")) {
             var newRow = row.cloneNode(true);
             var cells = newRow.getElementsByClassName("Finaltable");
@@ -108,7 +112,6 @@ function setupHoverButtons() {
             table.appendChild(newRow);
         }
 
-        // Rocketship: pop up the email section and remember which row was clicked
         if (clicked.classList.contains("rocketicon")) {
             selectedRow = row;
             if (emailSection) {
@@ -118,7 +121,6 @@ function setupHoverButtons() {
         }
     });
 
-    // Submit button: send the remembered row's details to the entered email
     if (emailForm) {
         emailForm.addEventListener('submit', function(event) {
             event.preventDefault();
@@ -138,7 +140,6 @@ function setupHoverButtons() {
         });
     }
 
-    // Cancel button: hide the email section
     if (emailCancel) {
         emailCancel.addEventListener('click', function() {
             emailSection.style.display = "none";
@@ -146,6 +147,29 @@ function setupHoverButtons() {
         });
     }
 }
+
+const chosenWeather = {
+    "Lava Hot": LavaHot,
+    "Sunny": Sunny,
+    "Partly Cloudy": PartlyCloudy,
+    "Cloudy": Cloudy,
+    "Raining": Raining,
+    "Hurricane": Hurricane,
+    "Tornado": Tornado,
+    "Snowy": Snowy,
+    "Hail": Hail
+}
+
+const chosenAccom = {
+    "Luxury Hotel": LuxuryHotel,
+    "Space Vessel": SpaceVessel,
+    "Common Living Quarters": CommonLivingQuarters,
+    "Volcano": Volcano,
+    "Cave": Cave,
+    "Outdoor Cabin": OutdoorCabin,
+    "Underwater Reef": UnderwaterReef,
+    "Trash Heap": TrashHeap
+};
 
 //I had to google how to do this part T^T
 window.addEventListener('DOMContentLoaded', () => {
