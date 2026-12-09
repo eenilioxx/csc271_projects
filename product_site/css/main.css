@@ -33,7 +33,9 @@ a:hover {
   color: red;
   text-decoration: none;
 }
-
+h1.name {
+  color:#f7f7f7
+}
 .header{
   overflow: hidden;
   background-color: #7664e6;
@@ -58,7 +60,12 @@ a:hover {
   color:#f7f7f7;
   background-color: #a55ed4;
 }
-
+form {
+  background-color: #aab4c2;
+  padding: 24px;
+  padding-top: 30px;
+  border-radius: 1px;
+}
 @media screen and (max-width: 600px) {
   header a {
     float: none;
