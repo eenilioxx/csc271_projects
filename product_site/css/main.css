@@ -1,6 +1,6 @@
 body{
     font-family:'Courier New', Courier, monospace;
-    background-color: #CAE8DD;
+    background-color: #000000;
 }
 h1 h2 h3{
     font-family: Helvetica, Arial;
@@ -10,18 +10,23 @@ h2.section {
 }
 h1.section {
     text-align: center;
-    color: #3475C9;
+    color: #c3d7f2;
+}
+p.one{
+  font-size:xx-large;
+  text-align: center;
+  color:#f7f7f7
 }
 hr {
     height:10px
-    color
+
 }
 a:link{
-    color:#19375f;
+    color:#2c76d8;
     text-decoration: none;
 }
 a:visited{
-    color:#19375f;
+    color:#133e77;
     text-decoration: none;
 }
 a:hover {
@@ -31,12 +36,12 @@ a:hover {
 
 .header{
   overflow: hidden;
-  background-color: #9DEDDC;
+  background-color: #7664e6;
   padding: 5px; 
 }
 .header a{
   text-align: center;
-  color: #162E28;
+  color: #e6efed;
   font-family: Georgia, 'Times New Roman', Times, serif;
   font-size: 18px;
   text-decoration:none;
@@ -46,12 +51,12 @@ a:hover {
   padding-left: 12px;
 }
 .header a:hover{
-  color: #519E8B;
+  color: #a477db;
   text-decoration:none;
 }
 .header a.active{
   color:#f7f7f7;
-  background-color: #519E8B;
+  background-color: #a55ed4;
 }
 
 @media screen and (max-width: 600px) {
