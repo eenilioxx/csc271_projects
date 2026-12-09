@@ -64,6 +64,7 @@ form {
   background-color: #aab4c2;
   padding: 24px;
   padding-top: 30px;
+  text-align:center
   border-radius: 1px;
 }
 @media screen and (max-width: 600px) {
