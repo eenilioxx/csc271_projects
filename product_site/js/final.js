@@ -22,8 +22,13 @@ function saveConditions() {
     var finalconditions = document.getElementById('conditionspicker');
     if (finalconditions) {
         finalconditions.addEventListener('submit', function(event) {
-            var conditionspicking = document.querySelector('input[name="climate"]:checked').value;
-            localStorage.setItem('userSubmission2', conditionspicking);
+            var selectedClimate = document.querySelector('input[name="climate"]:checked');
+            if (selectedClimate) {
+                localStorage.setItem('userSubmission2', selectedClimate.value);
+            } else {
+                event.preventDefault();
+                alert("Please select a weather condition before submitting.");
+            }
         });
     }
 }
@@ -45,15 +50,20 @@ function saveAccom() {
     var finalaccom = document.getElementById('accompicker');
     if (finalaccom) {
         finalaccom.addEventListener('submit', function(event) {
-            var accompicking = document.querySelector('input[name="accom"]:checked').value;
-            localStorage.setItem('userSubmission3', accompicking);
+            var selectedAccom = document.querySelector('input[name="accom"]:checked');
+            if (selectedAccom) {
+                localStorage.setItem('userSubmission3', selectedAccom.value);
+            } else {
+                event.preventDefault();
+                alert("Please select an accommodation before submitting.");
+            }
         });
     }
 }
 
 function showAccom() {
     var accompicked = document.getElementById('accompicked');
-    if (accompicked) {
+     if (accompicked) {
         var savedaccom = localStorage.getItem('userSubmission3');
         if (savedaccom) {
             accompicked.textContent = savedaccom;
@@ -84,7 +94,7 @@ function setupHoverButtons() {
             return;
         }
 
-        if (clicked.classList.contains("trashicon")) {
+        if (clicked.closest(".trashicon")) {
             localStorage.removeItem('userSubmission1');
             localStorage.removeItem('userSubmission2');
             localStorage.removeItem('userSubmission3');
@@ -100,7 +110,7 @@ function setupHoverButtons() {
             }
         }
 
-        if (clicked.classList.contains("plusicon")) {
+        if (clicked.closest(".plusicon")) {
             var newRow = row.cloneNode(true);
             var cells = newRow.getElementsByClassName("Finaltable");
 
@@ -112,7 +122,7 @@ function setupHoverButtons() {
             table.appendChild(newRow);
         }
 
-        if (clicked.classList.contains("rocketicon")) {
+        if (clicked.closest(".rocketicon")) {
             selectedRow = row;
             if (emailSection) {
                 emailSection.style.display = "block";
@@ -139,8 +149,7 @@ function setupHoverButtons() {
             }
         });
     }
-
-    if (emailCancel) {
+     if (emailCancel) {
         emailCancel.addEventListener('click', function() {
             emailSection.style.display = "none";
             emailInput.value = "";

@@ -2,7 +2,7 @@ body{
     font-family:'Courier New', Courier, monospace;
     background-color: #000000;
 }
-h1 h2 h3{
+h1,h2,h3{
     font-family: Helvetica, Arial;
 }
 h2.section {
@@ -19,7 +19,6 @@ p.one{
 }
 hr {
     height:10px
-
 }
 a:link{
     color:#2c76d8;
@@ -40,17 +39,20 @@ h1.name {
   overflow: hidden;
   background-color: #7664e6;
   padding: 5px; 
+  text-align: center;
+  border-radius:12px;
 }
 .header a{
   text-align: center;
   color: #e6efed;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 18px;
+  font-size: 20px;
   text-decoration:none;
   padding-top: 12px;
   padding-bottom: 12px;
   padding-right: 12px;
   padding-left: 12px;
+  border-radius:12px;
 }
 .header a:hover{
   color: #a477db;
@@ -64,9 +66,16 @@ form {
   background-color: #aab4c2;
   padding: 24px;
   padding-top: 30px;
-  text-align:center
-  border-radius: 1px;
+  text-align:center;
+  border-radius: 12px;
 }
+
+.step{
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 18px;
+}
+
 @media screen and (max-width: 600px) {
   header a {
     float: none;
